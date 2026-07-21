@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\casaController;
+use App\Http\Controllers\clienteController;
+use App\Http\Controllers\lugarController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +17,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+
+
+Route::apiResource("clientes",clienteController::class);
+Route::apiResource("casas",casaController::class);
+Route::apiResource("lugares",lugarController::class);
+Route::post('lugares/{id_lug}/precio', [lugarController::class, 'calcularPrecio']);
